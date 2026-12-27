@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskBook DEMO — Offline Booking & Appointment System</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1e2230;
+      --border: #2a2f42;
+      --text: #eef1f7;
+      --muted: #98a2b8;
+      --accent: #7c5cff;
+      --accent-hover: #6a48f5;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* DEMO TOP BANNER */
+    .demo-bar {
+      background: linear-gradient(90deg, #4f46e5, #7c3aed);
+      color: #fff;
+      padding: 9px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      z-index: 50;
+    }
+    .demo-bar strong { letter-spacing: 0.3px; }
+    .demo-buy-btn {
+      background: #fff;
+      color: #4f46e5;
+      border: 0;
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .demo-buy-btn:hover { background: #eef2ff; }
+
+    .app-shell {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+    }
+
+    aside {
+      width: 255px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 10px 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .brand-badge {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), #ff7a45);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 16px;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; letter-spacing: 0.2px; line-height: 1.2; }
+    .brand span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; word-break: break-word; }
+
+    .lang-box {
+      display: flex;
+      gap: 4px;
+      padding: 0 4px 12px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lang-btn {
+      flex: 1;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      padding: 11px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.15s;
+    }
+    .nav-btn:hover { background: var(--panel-2); color: var(--text); }
+    .nav-btn.active { background: rgba(124, 92, 255, 0.18); color: #fff; }
+
+    .side-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .file-status-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      margin-bottom: 8px;
+    }
+    .lock-pill {
+      font-size: 10px;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 28px;
+      overflow-y: auto;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .topbar h2 { font-size: 22px; }
+    .topbar p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+
+    .btn {
+      background: var(--accent);
+      color: #fff;
+      border: 0;
+      padding: 10px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost:hover { background: #262b3d; }
+    .btn-ok { background: rgba(34,197,94,0.18); color: #6ee79a; border: 1px solid rgba(34,197,94,0.35); }
+    .btn-ok:hover { background: rgba(34,197,94,0.28); }
+    .btn-danger { background: rgba(239,68,68,0.18); color: #ff8e8e; border: 1px solid rgba(239,68,68,0.35); }
+    .btn-danger:hover { background: rgba(239,68,68,0.3); }
+    .btn-pro { background: rgba(245,158,11,0.18); color: #fde68a; border: 1px solid rgba(245,158,11,0.4); }
+    .btn-pro:hover { background: rgba(245,158,11,0.28); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 7px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .stat .label { color: var(--muted); font-size: 12px; }
+    .stat .value { font-size: 24px; font-weight: 700; margin-top: 6px; }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .card.editing-highlight {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(124, 92, 255, 0.25);
+    }
+    .card h3 { font-size: 15px; margin-bottom: 12px; }
+
+    .type-picker {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .type-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+    .type-card span { display: block; font-size: 22px; margin-bottom: 4px; }
+    .type-card:hover { border-color: var(--accent); color: var(--text); }
+    .type-card.active { background: rgba(124, 92, 255, 0.2); border-color: var(--accent); color: #fff; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 13px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 60px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+
+    .cal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .cal-controls input[type="date"] { width: auto; }
+    .cal-legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .cal-legend span { display: flex; align-items: center; gap: 5px; }
+    .leg-box { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+
+    .tape-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .tape-table {
+      width: max-content;
+      min-width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .tape-table th, .tape-table td {
+      border: 1px solid var(--border);
+      padding: 0;
+      text-align: center;
+      height: 36px;
+      min-width: 54px;
+    }
+    .tape-table thead th {
+      background: var(--panel-2);
+      padding: 6px 4px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .tape-table thead th.is-today {
+      background: rgba(124, 92, 255, 0.25);
+      color: #fff;
+    }
+    .tape-room {
+      position: sticky;
+      left: 0;
+      z-index: 2;
+      background: var(--panel);
+      text-align: left !important;
+      padding: 0 12px !important;
+      min-width: 155px !important;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tape-cell { cursor: pointer; transition: background 0.12s; }
+    .tape-cell:hover { background: rgba(124, 92, 255, 0.15); }
+    .tape-cell.busy-ok { background: rgba(34, 197, 94, 0.28); color: #86efac; }
+    .tape-cell.busy-warn { background: rgba(245, 158, 11, 0.28); color: #fde68a; }
+    .tape-cell.busy-done { background: rgba(124, 92, 255, 0.34); color: #ddd6fe; }
+    .tape-pill {
+      font-size: 10px;
+      font-weight: 600;
+      max-width: 52px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 3px;
+      display: block;
+    }
+
+    .badge {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      display: inline-block;
+    }
+    .b-ok { background: rgba(34,197,94,0.16); color: #6ee79a; }
+    .b-warn { background: rgba(245,158,11,0.16); color: #fcd34d; }
+    .b-done { background: rgba(124,92,255,0.2); color: #c4b5fd; }
+    .b-cancel { background: rgba(239,68,68,0.16); color: #fca5a5; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .filters > * { flex: 1; min-width: 150px; }
+
+    .alert {
+      background: rgba(239,68,68,0.14);
+      border: 1px solid rgba(239,68,68,0.4);
+      color: #ffb4b4;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    /* UPGRADE MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      place-items: center;
+      padding: 18px;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box {
+      background: var(--panel);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .modal-icon { font-size: 38px; margin-bottom: 10px; }
+    .modal-box h3 { font-size: 19px; margin-bottom: 8px; }
+    .modal-box p { font-size: 13px; color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+    .modal-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 820px) {
+      .app-shell { flex-direction: column; }
+      aside { width: 100%; flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--border); }
+      .brand, .side-footer, .lang-box { display: none; }
+      main { padding: 16px; }
+    }
+
+    @media print {
+      aside, .demo-bar, .no-print, .modal-backdrop { display: none !important; }
+      body { background: #fff; color: #000; }
+      .card, .stat { border: 1px solid #ccc; background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DEMO BANNER -->
+  <div class="demo-bar no-print">
+    <div>
+      <strong>🔒 <span data-i18n="demo_banner_title">DEMO MODE</span></strong> —
+      <span data-i18n="demo_banner_desc">Try DeskBook right here. Data stays only in your browser.</span>
+    </div>
+    <a class="demo-buy-btn" id="buyTopBtn" href="#buy" target="_blank" rel="noopener" data-i18n="demo_buy_btn">Buy Full Version</a>
+  </div>
+
+  <div class="app-shell">
+    <aside>
+      <div class="brand">
+        <div class="brand-badge" id="brandLetter">D</div>
+        <div>
+          <h1 id="bizLabel">DeskBook DEMO</h1>
+          <span id="bizSubLabel">Offline Booking</span>
+        </div>
+      </div>
+
+      <div class="lang-box" aria-label="Language">
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-btn" data-lang="fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
+        <button class="lang-btn" data-lang="ru" onclick="setLang('ru')">RU</button>
+        <button class="lang-btn" data-lang="tr" onclick="setLang('tr')">TR</button>
+      </div>
+
+      <button class="nav-btn active" data-view="dashboard">📊 <span data-i18n="nav_dashboard">Dashboard</span></button>
+      <button class="nav-btn" data-view="calendar">🗓️ <span data-i18n="nav_calendar">Availability</span></button>
+      <button class="nav-btn" data-view="bookings">📅 <span data-i18n="nav_bookings">Bookings</span></button>
+      <button class="nav-btn" data-view="resources">🗂️ <span data-i18n="nav_resources">Definitions</span></button>
+      <button class="nav-btn" data-view="settings">⚙️ <span data-i18n="nav_settings">Settings & Backup</span></button>
+
+      <div class="side-footer">
+        <div class="file-status-box">
+          <div style="color:#fde68a; font-weight:700;" data-i18n="demo_limit_tag">DEMO: Max 5 Bookings</div>
+          <div style="margin-top:8px;">
+            <button class="btn btn-pro btn-sm" style="width:100%;" onclick="openUpgradeModal('pro_file')" data-i18n="btn_link_file">🔒 Link Data File</button>
+          </div>
+        </div>
+        <div>%100 Local / Offline</div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="topbar">
+        <div>
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSub">Today's bookings, occupancy and revenue summary</p>
+        </div>
+        <div class="no-print" style="display:flex; gap:8px;">
+          <button class="btn" onclick="openBookingForm()" data-i18n="btn_new_booking">+ New Booking</button>
+          <button class="btn btn-ghost" onclick="window.print()" data-i18n="btn_print">🖨️ Print / PDF</button>
+        </div>
+      </div>
+
+      <!-- DASHBOARD -->
+      <section id="view-dashboard" class="view active">
+        <div class="stats">
+          <div class="stat">
+            <div class="label" data-i18n="stat_today">Today's Bookings</div>
+            <div class="value" id="statToday">0</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_resources">Active Resources</div>
+            <div class="value" id="statResources">0</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_revenue">Expected Revenue</div>
+            <div class="value" id="statRevenue">0 $</div>
+          </div>
+          <div class="stat">
+            <div class="label" data-i18n="stat_balance">Remaining Balance</div>
+            <div class="value" id="statBalance">0 $</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="today_upcoming">Today & Upcoming Bookings</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">Date Range</th>
+                  <th data-i18n="th_time">Time</th>
+                  <th data-i18n="th_unit">Unit / Person</th>
+                  <th data-i18n="th_customer">Customer</th>
+                  <th data-i18n="th_amount">Amount</th>
+                  <th data-i18n="th_status">Status</th>
+                </tr>
+              </thead>
+              <tbody id="todayTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- AVAILABILITY / TAPE CHART -->
+      <section id="view-calendar" class="view">
+        <div class="card">
+          <div class="cal-controls no-print">
+            <button class="btn btn-ghost btn-sm" onclick="shiftCal(-7)">◀ −7</button>
+            <input type="date" id="calStart" />
+            <button class="btn btn-ghost btn-sm" onclick="shiftCal(7)">+7 ▶</button>
+            <button class="btn btn-ghost btn-sm" onclick="goCalToday()" data-i18n="cal_today">Today</button>
+            <select id="calDays" style="width:auto;" onchange="renderCalendar()">
+              <option value="14">14</option>
+              <option value="30">30</option>
+            </select>
+            <div class="cal-legend">
+              <span><i class="leg-box" style="background:rgba(34,197,94,0.45);"></i><span data-i18n="st_confirmed">Reserved</span></span>
+              <span><i class="leg-box" style="background:rgba(245,158,11,0.45);"></i><span data-i18n="st_pending">Checked In</span></span>
+              <span><i class="leg-box" style="background:rgba(124,92,255,0.5);"></i><span data-i18n="st_completed">Checked Out</span></span>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:10px;" data-i18n="cal_hint">
+            Click any empty cell to create a booking for that room & date, or click a colored block to edit it.
+          </p>
+          <div class="tape-wrap" id="tapeChart"></div>
+        </div>
+      </section>
+
+      <!-- BOOKINGS -->
+      <section id="view-bookings" class="view">
+        <div class="card no-print" id="bookingFormCard">
+          <h3 id="bookingFormTitle">New Booking / Appointment</h3>
+          <div id="conflictAlert" class="alert"></div>
+          <form id="bookingForm">
+            <input type="hidden" id="editId" />
+            <div class="grid">
+              <div>
+                <label data-i18n="lbl_resource">Resource (Room / Doctor / Slot)</label>
+                <select id="bResource" required></select>
+              </div>
+              <div>
+                <label data-i18n="lbl_customer">Customer / Patient Name</label>
+                <input id="bCustomer" placeholder="e.g. John Doe" required />
+              </div>
+              <div>
+                <label data-i18n="lbl_phone">Phone</label>
+                <input id="bPhone" placeholder="+1 555 000 0000" />
+              </div>
+              <div>
+                <label data-i18n="lbl_email">Email Address</label>
+                <input type="email" id="bEmail" placeholder="name@example.com" />
+              </div>
+              <div>
+                <label data-i18n="lbl_date">Check-in / Start Date</label>
+                <input type="date" id="bDate" required />
+              </div>
+              <div>
+                <label data-i18n="lbl_end_date">Check-out / End Date</label>
+                <input type="date" id="bEndDate" required />
+              </div>
+              <div>
+                <label data-i18n="lbl_start">Start Time</label>
+                <input type="time" id="bStart" value="14:00" required />
+              </div>
+              <div>
+                <label data-i18n="lbl_end">End Time</label>
+                <input type="time" id="bEnd" value="11:00" required />
+              </div>
+              <div>
+                <label data-i18n="lbl_price">Total Price</label>
+                <input type="number" id="bPrice" min="0" step="0.01" value="0" />
+              </div>
+              <div>
+                <label data-i18n="lbl_paid">Deposit / Paid</label>
+                <input type="number" id="bPaid" min="0" step="0.01" value="0" />
+              </div>
+              <div>
+                <label data-i18n="lbl_status">Status</label>
+                <select id="bStatus">
+                  <option value="Confirmed" data-i18n="st_confirmed">Reserved</option>
+                  <option value="Pending" data-i18n="st_pending">Checked In</option>
+                  <option value="Completed" data-i18n="st_completed">Checked Out</option>
+                  <option value="Cancelled" data-i18n="st_cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <label data-i18n="lbl_note">Notes / Details</label>
+              <textarea id="bNote"></textarea>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:8px;">
+              <button type="submit" class="btn" data-i18n="btn_save">Save</button>
+              <button type="button" class="btn btn-ghost" onclick="resetBookingForm()" data-i18n="btn_clear">Clear</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="all_bookings">All Bookings</h3>
+          <div class="filters no-print">
+            <input id="fSearch" placeholder="Search customer, phone, email..." />
+            <select id="fResource"></select>
+            <select id="fStatus">
+              <option value="" data-i18n="opt_all_status">All Statuses</option>
+              <option value="Confirmed" data-i18n="st_confirmed">Reserved</option>
+              <option value="Pending" data-i18n="st_pending">Checked In</option>
+              <option value="Completed" data-i18n="st_completed">Checked Out</option>
+              <option value="Cancelled" data-i18n="st_cancelled">Cancelled</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_created">Created</th>
+                  <th data-i18n="th_date">Date Range</th>
+                  <th data-i18n="th_time">Time</th>
+                  <th data-i18n="th_unit">Unit / Person</th>
+                  <th data-i18n="th_customer">Customer</th>
+                  <th data-i18n="th_contact">Contact</th>
+                  <th data-i18n="th_price_rem">Price / Balance</th>
+                  <th data-i18n="th_status">Status</th>
+                  <th class="no-print" data-i18n="th_actions">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEFINITIONS -->
+      <section id="view-resources" class="view">
+        <div class="card no-print">
+          <h3 data-i18n="res_heading">What would you like to define?</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:14px;" data-i18n="res_sub">
+            Choose a type for your business and add names, people, rooms, tables or sessions.
+          </p>
+
+          <div class="type-picker" id="typePicker">
+            <button type="button" class="type-card active" data-type="Room"><span>🏨</span><div data-i18n="t_room">Room / Bungalow</div></button>
+            <button type="button" class="type-card" data-type="Person"><span>👨‍⚕️</span><div data-i18n="t_person">Person / Doctor / Specialist</div></button>
+            <button type="button" class="type-card" data-type="Studio"><span>🎛️</span><div data-i18n="t_studio">Hall / Studio</div></button>
+            <button type="button" class="type-card" data-type="Table"><span>🪑</span><div data-i18n="t_table">Table / Chair</div></button>
+            <button type="button" class="type-card" data-type="Slot"><span>⏱️</span><div data-i18n="t_slot">Session / Time Slot</div></button>
+            <button type="button" class="type-card" data-type="Other"><span>📌</span><div data-i18n="t_other">Other / Custom</div></button>
+          </div>
+
+          <form id="resourceForm">
+            <input type="hidden" id="rType" value="Room" />
+            <div class="grid">
+              <div id="customTypeWrap" style="display:none;">
+                <label data-i18n="lbl_custom_type">Custom Type</label>
+                <input id="rCustomType" placeholder="e.g. Boat, Court, Vehicle" />
+              </div>
+              <div>
+                <label id="rNameLabel">Name / Number</label>
+                <input id="rName" placeholder="e.g. Room 101" required />
+              </div>
+              <div>
+                <label id="rCapLabel">Capacity / Details</label>
+                <input id="rCap" placeholder="e.g. 2 Guests Sea View" />
+              </div>
+              <div>
+                <label data-i18n="lbl_def_price">Default Price</label>
+                <input type="number" id="rPrice" min="0" step="0.01" value="0" />
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button type="submit" class="btn" data-i18n="btn_add_res">+ Add Definition</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="defined_list">Defined List</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_type">Type</th>
+                  <th data-i18n="th_name">Name / Person</th>
+                  <th data-i18n="th_detail">Detail / Capacity</th>
+                  <th data-i18n="th_def_price">Default Price</th>
+                  <th class="no-print" data-i18n="btn_delete">Delete</th>
+                </tr>
+              </thead>
+              <tbody id="resourcesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h3><span data-i18n="db_title">📁 Physical Data File (Auto-Save)</span><span class="lock-pill">PRO</span></h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;" data-i18n="db_desc">
+            Create or open a real .json file on your computer so data is never lost even if browser history is cleared. Available in the Full Version.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-pro" onclick="openUpgradeModal('pro_file')" data-i18n="btn_create_db">🔒 Create New Data File</button>
+            <button class="btn btn-pro" onclick="openUpgradeModal('pro_file')" data-i18n="btn_open_db">🔒 Open Existing File</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="biz_settings">Business Details (Shown on App & Receipts)</h3>
+          <div class="grid">
+            <div>
+              <label data-i18n="lbl_biz_name">Business Name</label>
+              <input id="sBizName" placeholder="e.g. Marina Boutique Hotel" />
+            </div>
+            <div>
+              <label data-i18n="lbl_biz_phone">Business Phone</label>
+              <input id="sBizPhone" placeholder="+90 555 000 0000" />
+            </div>
+            <div>
+              <label data-i18n="lbl_biz_email">Business Email</label>
+              <input id="sBizEmail" type="email" placeholder="info@business.com" />
+            </div>
+            <div>
+              <label data-i18n="lbl_biz_tax">Tax / Reg. No (optional)</label>
+              <input id="sBizTax" placeholder="e.g. 1234567890" />
+            </div>
+            <div>
+              <label data-i18n="lbl_currency">Currency</label>
+              <select id="sCurrency">
+                <option value="$">$ (USD)</option>
+                <option value="€">€ (EUR)</option>
+                <option value="£">£ (GBP)</option>
+                <option value="₺">₺ (TL)</option>
+                <option value="₽">₽ (RUB)</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:12px;">
+            <label data-i18n="lbl_biz_address">Address</label>
+            <textarea id="sBizAddress" placeholder="Street, District, City"></textarea>
+          </div>
+          <div style="margin-top:12px;">
+            <button class="btn" onclick="saveSettings()" data-i18n="btn_save_settings">Save Settings</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="tpl_title">Quick Demo Templates</h3>
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;" data-i18n="tpl_desc">
+            Load sample rooms, doctors or studio spaces with one click for testing.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button class="btn btn-ghost" onclick="loadTemplate('hotel')" data-i18n="tpl_hotel">🏨 Boutique Hotel</button>
+            <button class="btn btn-ghost" onclick="loadTemplate('clinic')" data-i18n="tpl_clinic">🦷 Dental / Clinic</button>
+            <button class="btn btn-ghost" onclick="loadTemplate('studio')" data-i18n="tpl_studio">🎛️ Studio / Sessions</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3><span data-i18n="backup_title">Manual Backup & Export</span><span class="lock-pill">PRO</span></h3>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="btn btn-pro" onclick="openUpgradeModal('pro_export')" data-i18n="btn_export_json">🔒 Download JSON Backup</button>
+            <button class="btn btn-pro" onclick="openUpgradeModal('pro_export')" data-i18n="btn_import_json">🔒 Restore JSON Backup</button>
+            <button class="btn btn-pro" onclick="openUpgradeModal('pro_export')" data-i18n="btn_export_csv">🔒 Export CSV (Excel)</button>
+            <button class="btn btn-danger" onclick="clearAllData()" data-i18n="btn_reset">🗑️ Reset Demo Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PRO UPGRADE MODAL -->
+  <div class="modal-backdrop" id="upgradeModal" onclick="if(event.target===this) closeUpgradeModal()">
+    <div class="modal-box">
+      <div class="modal-icon">🔒</div>
+      <h3 data-i18n="modal_title">Full Version Required</h3>
+      <p id="modalMsg">This feature is locked in the Demo. Purchase the full DeskBook package once to unlock all features offline forever.</p>
+      <div class="modal-actions">
+        <a class="btn" id="buyModalBtn" href="#buy" target="_blank" rel="noopener" data-i18n="demo_buy_btn">Buy Full Version</a>
+        <button class="btn btn-ghost" onclick="closeUpgradeModal()" data-i18n="modal_close">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Satış linkini (Gumroad / Bionluk / Fiverr) buraya yapıştır:
+    const BUY_URL = "https://bionluk.com";
+    const DEMO_MAX_BOOKINGS = 5;
+
+    const I18N = {
+      en: {
+        demo_banner_title: "DEMO MODE",
+        demo_banner_desc: "Try DeskBook right here. Data stays only in your browser.",
+        demo_buy_btn: "Buy Full Version",
+        demo_limit_tag: "DEMO: Max 5 Bookings",
+        modal_title: "Full Version Required",
+        modal_close: "Close",
+        pro_file: "Linking a physical .json auto-save file is available in the Full Version. Purchase once to use offline forever.",
+        pro_export: "JSON backup/restore and Excel (CSV) export are available in the Full Version.",
+        pro_email: "Sending receipts directly via customer email is available in the Full Version.",
+        pro_limit: "You reached the Demo limit (5 bookings). Purchase the Full Version for unlimited bookings and all features.",
+        nav_dashboard: "Dashboard", nav_calendar: "Availability", nav_bookings: "Bookings", nav_resources: "Definitions", nav_settings: "Settings & Backup",
+        sub_dashboard: "Today's bookings, occupancy and revenue summary",
+        sub_calendar: "Visual room & unit availability matrix (Tape Chart)",
+        sub_bookings: "Create, edit and filter bookings (Demo limit: 5)",
+        sub_resources: "Define rooms, people, halls or time slots for your business",
+        sub_settings: "Business details, demo templates and Pro features",
+        cal_today: "Today", cal_hint: "Click any empty cell to create a booking for that room & date, or click a colored block to edit it.",
+        btn_new_booking: "+ New Booking", btn_print: "🖨️ Print / PDF", btn_link_file: "🔒 Link Data File",
+        stat_today: "Today's Bookings", stat_resources: "Active Resources", stat_revenue: "Expected Revenue", stat_balance: "Remaining Balance",
+        today_upcoming: "Today & Upcoming Bookings", no_upcoming: "No bookings for today or upcoming.",
+        th_created: "Created", th_date: "Date Range", th_time: "Time", th_unit: "Unit / Person", th_customer: "Customer", th_amount: "Amount",
+        th_status: "Status", th_contact: "Contact", th_price_rem: "Price / Balance", th_actions: "Actions",
+        th_type: "Type", th_name: "Name / Person", th_detail: "Detail / Capacity", th_def_price: "Default Price",
+        form_new: "New Booking / Appointment", form_edit: "Edit Booking",
+        lbl_resource: "Resource (Room / Doctor / Slot)", lbl_customer: "Customer / Patient Name",
+        lbl_phone: "Phone", lbl_email: "Email Address", lbl_date: "Check-in / Start Date", lbl_end_date: "Check-out / End Date",
+        lbl_start: "Start Time", lbl_end: "End Time", lbl_price: "Total Price", lbl_paid: "Deposit / Paid", lbl_status: "Status", lbl_note: "Notes / Details",
+        btn_save: "Save", btn_clear: "Clear", btn_edit: "Edit", btn_delete: "Delete", btn_receipt: "🧾 Receipt", btn_email: "🔒 Email",
+        all_bookings: "All Bookings", ph_search: "Search customer, phone, email...", opt_all_units: "All Units", opt_all_status: "All Statuses",
+        no_records: "No records found.", rem_lbl: "Balance",
+        st_confirmed: "Reserved", st_pending: "Checked In", st_completed: "Checked Out", st_cancelled: "Cancelled",
+        res_heading: "What would you like to define?", res_sub: "Choose a type for your business and add names, people, rooms, tables or sessions.",
+        t_room: "Room / Bungalow", t_person: "Person / Doctor / Specialist", t_studio: "Hall / Studio",
+        t_table: "Table / Chair", t_slot: "Session / Time Slot", t_other: "Other / Custom",
+        lbl_custom_type: "Custom Type", lbl_def_price: "Default Price", btn_add_res: "+ Add Definition", defined_list: "Defined List",
+        db_title: "📁 Physical Data File (Auto-Save)",
+        db_desc: "Create or open a real .json file on your computer so data is never lost. Available in the Full Version.",
+        btn_create_db: "🔒 Create New Data File", btn_open_db: "🔒 Open Existing File",
+        biz_settings: "Business Details (Shown on App & Receipts)",
+        lbl_biz_name: "Business Name", lbl_biz_phone: "Business Phone", lbl_biz_email: "Business Email",
+        lbl_biz_tax: "Tax / Reg. No (optional)", lbl_biz_address: "Address",
+        lbl_currency: "Currency", btn_save_settings: "Save Settings",
+        tpl_title: "Quick Demo Templates", tpl_desc: "Load sample rooms, doctors or studio spaces with one click for testing.",
+        tpl_hotel: "🏨 Boutique Hotel", tpl_clinic: "🦷 Dental / Clinic", tpl_studio: "🎛️ Studio / Sessions",
+        backup_title: "Manual Backup & Export", btn_export_json: "🔒 Download JSON Backup", btn_import_json: "🔒 Restore JSON Backup",
+        btn_export_csv: "🔒 Export CSV (Excel)", btn_reset: "🗑️ Reset Demo Data",
+        rcp_sub: "Booking & Payment Receipt (DEMO)", rcp_paid: "PAID IN FULL", rcp_deposit: "DEPOSIT RECEIVED", rcp_unpaid: "PENDING PAYMENT",
+        rcp_no: "Receipt No", rcp_date: "Issue Date", rcp_tax: "Tax ID",
+        rcp_cust: "Customer / Patient", rcp_contact: "Phone / Email", rcp_unit: "Service / Unit", rcp_slot: "Booking Dates & Time",
+        rcp_note: "Note / Service", rcp_price: "Total Price", rcp_paid_amt: "Paid / Deposit", rcp_balance: "Remaining Balance",
+        rcp_foot: "Generated in DeskBook DEMO. Full version unlocks unlimited bookings, auto-save file & email sending.",
+        rcp_print: "Print / Save PDF",
+        msg_time_err: "Check-out date/time must be after check-in date/time.",
+        msg_conflict: "Conflict detected! Already booked:",
+        msg_confirm_del: "Delete this record?",
+        msg_settings_saved: "Settings saved."
+      },
+      fr: {
+        demo_banner_title: "MODE DÉMO",
+        demo_banner_desc: "Testez DeskBook ici. Les données restent dans votre navigateur.",
+        demo_buy_btn: "Acheter la version complète",
+        demo_limit_tag: "DÉMO : Max 5 réservations",
+        modal_title: "Version complète requise",
+        modal_close: "Fermer",
+        pro_file: "La liaison d'un fichier .json local est disponible dans la version complète.",
+        pro_export: "La sauvegarde JSON et l'export Excel (CSV) sont disponibles dans la version complète.",
+        pro_email: "L'envoi des reçus par e-mail est disponible dans la version complète.",
+        pro_limit: "Limite de la démo atteinte (5 réservations). Achetez la version complète pour un usage illimité.",
+        nav_dashboard: "Tableau de bord", nav_calendar: "Disponibilités", nav_bookings: "Réservations", nav_resources: "Définitions", nav_settings: "Paramètres",
+        sub_dashboard: "Résumé des réservations et revenus du jour",
+        sub_calendar: "Grille visuelle des disponibilités",
+        sub_bookings: "Créer, modifier et filtrer (Limite démo : 5)",
+        sub_resources: "Définissez vos chambres, médecins, salles ou créneaux",
+        sub_settings: "Infos entreprise, modèles et fonctions Pro",
+        cal_today: "Aujourd'hui", cal_hint: "Cliquez sur une case vide pour réserver, ou sur un bloc coloré pour modifier.",
+        btn_new_booking: "+ Nouvelle Réservation", btn_print: "🖨️ Imprimer / PDF", btn_link_file: "🔒 Lier un fichier",
+        stat_today: "Aujourd'hui", stat_resources: "Ressources actives", stat_revenue: "Revenu prévu", stat_balance: "Solde restant",
+        today_upcoming: "Réservations du jour et à venir", no_upcoming: "Aucune réservation à venir.",
+        th_created: "Créé le", th_date: "Période", th_time: "Heure", th_unit: "Unité / Personne", th_customer: "Client", th_amount: "Montant",
+        th_status: "Statut", th_contact: "Contact", th_price_rem: "Prix / Solde", th_actions: "Actions",
+        th_type: "Type", th_name: "Nom / Personne", th_detail: "Détail / Capacité", th_def_price: "Prix par défaut",
+        form_new: "Nouvelle Réservation", form_edit: "Modifier la réservation",
+        lbl_resource: "Ressource", lbl_customer: "Nom du client", lbl_phone: "Téléphone", lbl_email: "E-mail",
+        lbl_date: "Date d'arrivée", lbl_end_date: "Date de départ", lbl_start: "Début", lbl_end: "Fin", lbl_price: "Prix total", lbl_paid: "Payé / Acompte",
+        lbl_status: "Statut", lbl_note: "Notes", btn_save: "Enregistrer", btn_clear: "Effacer",
+        btn_edit: "Modifier", btn_delete: "Supprimer", btn_receipt: "🧾 Reçu", btn_email: "🔒 E-mail",
+        all_bookings: "Toutes les réservations", ph_search: "Rechercher client, tél, e-mail...", opt_all_units: "Toutes unités", opt_all_status: "Tous statuts",
+        no_records: "Aucun enregistrement.", rem_lbl: "Reste",
+        st_confirmed: "Réservé", st_pending: "Arrivé (Check-in)", st_completed: "Parti (Check-out)", st_cancelled: "Annulé",
+        res_heading: "Que souhaitez-vous définir ?", res_sub: "Choisissez un type pour votre activité et ajoutez vos ressources.",
+        t_room: "Chambre / Bungalow", t_person: "Médecin / Spécialiste", t_studio: "Salle / Studio",
+        t_table: "Table / Chaise", t_slot: "Créneau / Séance", t_other: "Autre / Personnalisé",
+        lbl_custom_type: "Type personnalisé", lbl_def_price: "Prix par défaut", btn_add_res: "+ Ajouter", defined_list: "Liste définie",
+        db_title: "📁 Fichier de données (.json)", db_desc: "Sauvegarde automatique dans un fichier local. Disponible dans la version complète.",
+        btn_create_db: "🔒 Créer un fichier", btn_open_db: "🔒 Ouvrir un fichier",
+        biz_settings: "Infos entreprise (Affichées sur l'app & les reçus)",
+        lbl_biz_name: "Nom de l'entreprise", lbl_biz_phone: "Téléphone", lbl_biz_email: "E-mail",
+        lbl_biz_tax: "N° SIRET / TVA (optionnel)", lbl_biz_address: "Adresse",
+        lbl_currency: "Devise", btn_save_settings: "Enregistrer",
+        tpl_title: "Modèles de démo", tpl_desc: "Chargez des exemples en un clic.",
+        tpl_hotel: "🏨 Hôtel Boutique", tpl_clinic: "🦷 Clinique / Dentiste", tpl_studio: "🎛️ Studio / Sessions",
+        backup_title: "Sauvegarde & Export", btn_export_json: "🔒 Export JSON", btn_import_json: "🔒 Import JSON",
+        btn_export_csv: "🔒 Export CSV (Excel)", btn_reset: "🗑️ Réinitialiser",
+        rcp_sub: "Reçu de Réservation (DÉMO)", rcp_paid: "PAYÉ", rcp_deposit: "ACOMPTE REÇU", rcp_unpaid: "EN ATTENTE",
+        rcp_no: "N° Reçu", rcp_date: "Date", rcp_tax: "N° TVA",
+        rcp_cust: "Client", rcp_contact: "Tél / E-mail", rcp_unit: "Service / Unité", rcp_slot: "Dates et heure",
+        rcp_note: "Note", rcp_price: "Prix total", rcp_paid_amt: "Payé / Acompte", rcp_balance: "Solde restant",
+        rcp_foot: "Version démo de DeskBook.",
+        rcp_print: "Imprimer / PDF",
+        msg_time_err: "La date/heure de départ doit être après l'arrivée.", msg_conflict: "Conflit détecté :",
+        msg_confirm_del: "Supprimer cet enregistrement ?", msg_settings_saved: "Paramètres enregistrés."
+      },
+      es: {
+        demo_banner_title: "MODO DEMO",
+        demo_banner_desc: "Prueba DeskBook aquí. Los datos solo se guardan en tu navegador.",
+        demo_buy_btn: "Comprar versión completa",
+        demo_limit_tag: "DEMO: Máx. 5 reservas",
+        modal_title: "Se requiere versión completa",
+        modal_close: "Cerrar",
+        pro_file: "Vincular un archivo .json local está disponible en la versión completa.",
+        pro_export: "La copia JSON y exportación a Excel (CSV) están disponibles en la versión completa.",
+        pro_email: "El envío de recibos por correo está disponible en la versión completa.",
+        pro_limit: "Alcanzaste el límite de la demo (5 reservas). Compra la versión completa para uso ilimitado.",
+        nav_dashboard: "Panel", nav_calendar: "Disponibilidad", nav_bookings: "Reservas", nav_resources: "Definiciones", nav_settings: "Ajustes y Copia",
+        sub_dashboard: "Resumen de reservas e ingresos de hoy",
+        sub_calendar: "Matriz visual de disponibilidad",
+        sub_bookings: "Crear, editar y filtrar (Límite demo: 5)",
+        sub_resources: "Define habitaciones, médicos, salas o turnos",
+        sub_settings: "Datos del negocio, plantillas y funciones Pro",
+        cal_today: "Hoy", cal_hint: "Haz clic en una celda vacía para reservar o en un bloque de color para editar.",
+        btn_new_booking: "+ Nueva Reserva", btn_print: "🖨️ Imprimir / PDF", btn_link_file: "🔒 Vincular archivo",
+        stat_today: "Reservas hoy", stat_resources: "Recursos activos", stat_revenue: "Ingresos previstos", stat_balance: "Saldo pendiente",
+        today_upcoming: "Reservas de hoy y próximas", no_upcoming: "No hay reservas próximas.",
+        th_created: "Registrado", th_date: "Fechas", th_time: "Hora", th_unit: "Unidad / Persona", th_customer: "Cliente", th_amount: "Importe",
+        th_status: "Estado", th_contact: "Contacto", th_price_rem: "Precio / Saldo", th_actions: "Acciones",
+        th_type: "Tipo", th_name: "Nombre / Persona", th_detail: "Detalle / Capacidad", th_def_price: "Precio base",
+        form_new: "Nueva Reserva / Cita", form_edit: "Editar reserva",
+        lbl_resource: "Recurso", lbl_customer: "Nombre del cliente", lbl_phone: "Teléfono", lbl_email: "Correo electrónico",
+        lbl_date: "Fecha entrada", lbl_end_date: "Fecha salida", lbl_start: "Inicio", lbl_end: "Fin", lbl_price: "Precio total", lbl_paid: "Pagado / Señal",
+        lbl_status: "Estado", lbl_note: "Notas", btn_save: "Guardar", btn_clear: "Limpiar",
+        btn_edit: "Editar", btn_delete: "Eliminar", btn_receipt: "🧾 Recibo", btn_email: "🔒 Correo",
+        all_bookings: "Todas las reservas", ph_search: "Buscar cliente, tel, correo...", opt_all_units: "Todas unidades", opt_all_status: "Todos estados",
+        no_records: "No hay registros.", rem_lbl: "Saldo",
+        st_confirmed: "Reservado", st_pending: "Registrado (Check-in)", st_completed: "Salida (Check-out)", st_cancelled: "Cancelado",
+        res_heading: "¿Qué deseas definir?", res_sub: "Elige un tipo para tu negocio y agrega tus recursos.",
+        t_room: "Habitación / Bungalow", t_person: "Médico / Especialista", t_studio: "Sala / Estudio",
+        t_table: "Mesa / Silla", t_slot: "Sesión / Turno", t_other: "Otro / Personalizado",
+        lbl_custom_type: "Tipo personalizado", lbl_def_price: "Precio base", btn_add_res: "+ Agregar", defined_list: "Lista definida",
+        db_title: "📁 Archivo de datos (.json)", db_desc: "Autoguardado local en archivo .json. Disponible en la versión completa.",
+        btn_create_db: "🔒 Crear archivo", btn_open_db: "🔒 Abrir archivo",
+        biz_settings: "Datos del negocio (En la app y recibos)",
+        lbl_biz_name: "Nombre del negocio", lbl_biz_phone: "Teléfono", lbl_biz_email: "Correo",
+        lbl_biz_tax: "NIF / RFC (opcional)", lbl_biz_address: "Dirección",
+        lbl_currency: "Moneda", btn_save_settings: "Guardar",
+        tpl_title: "Plantillas rápidas", tpl_desc: "Carga datos de ejemplo con un clic.",
+        tpl_hotel: "🏨 Hotel Boutique", tpl_clinic: "🦷 Clínica Dental", tpl_studio: "🎛️ Estudio / Sesiones",
+        backup_title: "Copia y Exportación", btn_export_json: "🔒 Exportar JSON", btn_import_json: "🔒 Importar JSON",
+        btn_export_csv: "🔒 Exportar CSV (Excel)", btn_reset: "🗑️ Reiniciar demo",
+        rcp_sub: "Recibo de Reserva (DEMO)", rcp_paid: "PAGADO", rcp_deposit: "SEÑAL RECIBIDA", rcp_unpaid: "PENDIENTE",
+        rcp_no: "N.º Recibo", rcp_date: "Fecha", rcp_tax: "NIF/RFC",
+        rcp_cust: "Cliente", rcp_contact: "Tel / Correo", rcp_unit: "Servicio / Unidad", rcp_slot: "Fechas y hora",
+        rcp_note: "Nota", rcp_price: "Precio total", rcp_paid_amt: "Pagado / Señal", rcp_balance: "Saldo pendiente",
+        rcp_foot: "Versión demo de DeskBook.",
+        rcp_print: "Imprimir / PDF",
+        msg_time_err: "La salida debe ser posterior a la entrada.", msg_conflict: "Conflicto detectado:",
+        msg_confirm_del: "¿Eliminar este registro?", msg_settings_saved: "Ajustes guardados."
+      },
+      ru: {
+        demo_banner_title: "ДЕМО-РЕЖИМ",
+        demo_banner_desc: "Протестируйте DeskBook здесь. Данные хранятся только в вашем браузере.",
+        demo_buy_btn: "Купить полную версию",
+        demo_limit_tag: "ДЕМО: макс. 5 записей",
+        modal_title: "Нужна полная версия",
+        modal_close: "Закрыть",
+        pro_file: "Подключение локального файла .json доступно в полной версии.",
+        pro_export: "Резервное копирование JSON и экспорт в Excel (CSV) доступны в полной версии.",
+        pro_email: "Отправка квитанций по email доступна в полной версии.",
+        pro_limit: "Достигнут лимит демо-версии (5 записей). Купите полную версию для безлимитной работы.",
+        nav_dashboard: "Обзор", nav_calendar: "Шахматка", nav_bookings: "Бронирования", nav_resources: "Справочник", nav_settings: "Настройки",
+        sub_dashboard: "Бронирования, загрузка и выручка на сегодня",
+        sub_calendar: "Визуальная сетка занятости номеров и слотов",
+        sub_bookings: "Создание и поиск (Лимит демо: 5)",
+        sub_resources: "Добавьте номера, врачей, залы или слоты",
+        sub_settings: "Данные бизнеса, шаблоны и Pro-функции",
+        cal_today: "Сегодня", cal_hint: "Нажмите на пустую ячейку для новой брони или на цветной блок для редактирования.",
+        btn_new_booking: "+ Новая запись", btn_print: "🖨️ Печать / PDF", btn_link_file: "🔒 Привязать файл",
+        stat_today: "Сегодня", stat_resources: "Активных единиц", stat_revenue: "Ожидаемая выручка", stat_balance: "Остаток к оплате",
+        today_upcoming: "Ближайшие бронирования", no_upcoming: "Ближайших записей нет.",
+        th_created: "Создано", th_date: "Даты", th_time: "Время", th_unit: "Объект / Врач", th_customer: "Клиент", th_amount: "Сумма",
+        th_status: "Статус", th_contact: "Контакт", th_price_rem: "Цена / Остаток", th_actions: "Действия",
+        th_type: "Тип", th_name: "Название / Имя", th_detail: "Описание / Вместимость", th_def_price: "Цена по умолчанию",
+        form_new: "Новое бронирование", form_edit: "Редактировать запись",
+        lbl_resource: "Объект / Специалист", lbl_customer: "Имя клиента", lbl_phone: "Телефон", lbl_email: "Email",
+        lbl_date: "Дата заезда", lbl_end_date: "Дата выезда", lbl_start: "Начало", lbl_end: "Конец", lbl_price: "Сумма", lbl_paid: "Оплачено",
+        lbl_status: "Статус", lbl_note: "Примечание", btn_save: "Сохранить", btn_clear: "Очистить",
+        btn_edit: "Изменить", btn_delete: "Удалить", btn_receipt: "🧾 Чек", btn_email: "🔒 Email",
+        all_bookings: "Все записи", ph_search: "Поиск по имени, телефону, email...", opt_all_units: "Все объекты", opt_all_status: "Все статусы",
+        no_records: "Записей не найдено.", rem_lbl: "Остаток",
+        st_confirmed: "Забронировано", st_pending: "Заселился", st_completed: "Выселился", st_cancelled: "Отменено",
+        res_heading: "Что вы хотите добавить?", res_sub: "Выберите тип для вашего бизнеса и добавьте позиции.",
+        t_room: "Номер / Бунгало", t_person: "Врач / Специалист", t_studio: "Зал / Студия",
+        t_table: "Стол / Кресло", t_slot: "Сеанс / Слот", t_other: "Другое",
+        lbl_custom_type: "Свой тип", lbl_def_price: "Цена по умолчанию", btn_add_res: "+ Добавить", defined_list: "Список объектов",
+        db_title: "📁 Локальный файл данных (.json)", db_desc: "Автосохранение в локальный файл. Доступно в полной версии.",
+        btn_create_db: "🔒 Создать файл", btn_open_db: "🔒 Открыть файл",
+        biz_settings: "Данные бизнеса (В приложении и чеках)",
+        lbl_biz_name: "Название", lbl_biz_phone: "Телефон", lbl_biz_email: "Email",
+        lbl_biz_tax: "ИНН (необязательно)", lbl_biz_address: "Адрес",
+        lbl_currency: "Валюта", btn_save_settings: "Сохранить",
+        tpl_title: "Демо-шаблоны", tpl_desc: "Загрузите готовые примеры в один клик.",
+        tpl_hotel: "🏨 Бутик-отель", tpl_clinic: "🦷 Клиника / Стоматолог", tpl_studio: "🎛️ Студия / Сеансы",
+        backup_title: "Резервная копия", btn_export_json: "🔒 Скачать JSON", btn_import_json: "🔒 Загрузить JSON",
+        btn_export_csv: "🔒 Экспорт CSV (Excel)", btn_reset: "🗑️ Сбросить демо",
+        rcp_sub: "Квитанция (ДЕМО)", rcp_paid: "ОПЛАЧЕНО", rcp_deposit: "ПРЕДОПЛАТА", rcp_unpaid: "ОЖИДАЕТ ОПЛАТЫ",
+        rcp_no: "№ чека", rcp_date: "Дата", rcp_tax: "ИНН",
+        rcp_cust: "Клиент", rcp_contact: "Тел / Email", rcp_unit: "Услуга / Объект", rcp_slot: "Даты и время",
+        rcp_note: "Заметка", rcp_price: "Общая сумма", rcp_paid_amt: "Оплачено / Аванс", rcp_balance: "Остаток к оплате",
+        rcp_foot: "Демо-версия DeskBook.",
+        rcp_print: "Печать / PDF",
+        msg_time_err: "Дата/время выезда должны быть позже заезда.", msg_conflict: "Конфликт времени:",
+        msg_confirm_del: "Удалить эту запись?", msg_settings_saved: "Настройки сохранены."
+      },
+      tr: {
+        demo_banner_title: "DEMO SÜRÜMÜ",
+        demo_banner_desc: "DeskBook'u burada deneyin. Girdiğiniz veriler yalnızca kendi tarayıcınızda kalır.",
+        demo_buy_btn: "Tam Sürümü Satın Al",
+        demo_limit_tag: "DEMO: Maks. 5 Kayıt",
+        modal_title: "Tam Sürüm Gerekli",
+        modal_close: "Kapat",
+        pro_file: "Fiziksel .json dosyasına otomatik kayıt özelliği Tam Sürüm'de açıktır. Bir kez satın alıp ömür boyu çevrimdışı kullanın.",
+        pro_export: "JSON yedek indirme/yükleme ve Excel (CSV) dışa aktarma özellikleri Tam Sürüm'de açıktır.",
+        pro_email: "Fişleri müşteriye doğrudan e-posta olarak gönderme özelliği Tam Sürüm'de açıktır.",
+        pro_limit: "Demo sürüm sınırına ulaştınız (5 kayıt). Sınırsız rezervasyon ve tüm özellikler için Tam Sürümü satın alın.",
+        nav_dashboard: "Genel Durum", nav_calendar: "Doluluk Takvimi", nav_bookings: "Rezervasyonlar", nav_resources: "Tanımlamalar", nav_settings: "Ayarlar & Yedek",
+        sub_dashboard: "Bugünkü rezervasyonlar, doluluk ve gelir özeti",
+        sub_calendar: "Tüm oda ve birimlerin gün bazlı doluluk şeridi",
+        sub_bookings: "Yeni kayıt oluştur, düzenle ve filtrele (Demo limiti: 5)",
+        sub_resources: "İşletmenizde rezervasyon yapılacak kişi, oda, salon veya seansları tanımlayın",
+        sub_settings: "İşletme bilgileri, demo şablonları ve Pro özellikler",
+        cal_today: "Bugün", cal_hint: "Yeni rezervasyon için boş bir hücreye, düzenlemek için renkli bloğa tıklayın.",
+        btn_new_booking: "+ Yeni Rezervasyon", btn_print: "🖨️ Yazdır / PDF", btn_link_file: "🔒 Dosyaya Bağlan",
+        stat_today: "Bugünkü Kayıtlar", stat_resources: "Aktif Tanımlı Birim", stat_revenue: "Beklenen Gelir", stat_balance: "Kalan Tahsilat",
+        today_upcoming: "Bugünkü & Yaklaşan Rezervasyonlar", no_upcoming: "Bugün veya yaklaşan rezervasyon yok.",
+        th_created: "Kayıt Zamanı", th_date: "Tarih Aralığı", th_time: "Saat", th_unit: "Birim / Kişi", th_customer: "Müşteri", th_amount: "Tutar",
+        th_status: "Durum", th_contact: "İletişim", th_price_rem: "Ücret / Kalan", th_actions: "İşlem",
+        th_type: "Tür", th_name: "Adı / Kişi", th_detail: "Detay / Kapasite", th_def_price: "Varsayılan Ücret",
+        form_new: "Yeni Rezervasyon / Randevu Ekle", form_edit: "Rezervasyonu Düzenle",
+        lbl_resource: "Birim / Kişi", lbl_customer: "Müşteri / Hasta Adı", lbl_phone: "Telefon", lbl_email: "E-posta Adresi",
+        lbl_date: "Giriş / Başlangıç Tarihi", lbl_end_date: "Çıkış / Bitiş Tarihi", lbl_start: "Başlangıç Saati", lbl_end: "Bitiş Saati",
+        lbl_price: "Toplam Ücret", lbl_paid: "Alınan / Kapora",
+        lbl_status: "Durum", lbl_note: "Not / İşlem Detayı", btn_save: "Kaydet", btn_clear: "Temizle",
+        btn_edit: "Düzenle", btn_delete: "Sil", btn_receipt: "🧾 Fiş", btn_email: "🔒 Mail",
+        all_bookings: "Tüm Rezervasyonlar", ph_search: "Müşteri, telefon, e-posta ara...", opt_all_units: "Tüm Birimler", opt_all_status: "Tüm Durumlar",
+        no_records: "Kayıt bulunamadı.", rem_lbl: "Kalan",
+        st_confirmed: "Rezerve Edildi", st_pending: "Giriş Yaptı", st_completed: "Çıkış Yaptı", st_cancelled: "İptal",
+        res_heading: "Ne tanımlamak istiyorsunuz?", res_sub: "İşletmenize uygun türü seçin; isim, kişi, oda veya seans bilgilerini ekleyin.",
+        t_room: "Oda / Bungalov", t_person: "Kişi / Doktor / Uzman", t_studio: "Salon / Stüdyo",
+        t_table: "Masa / Koltuk", t_slot: "Seans / Zaman Slotu", t_other: "Diğer / Özel",
+        lbl_custom_type: "Özel Tür Adı", lbl_def_price: "Varsayılan Ücret", btn_add_res: "+ Tanımlamayı Ekle", defined_list: "Tanımlı Liste",
+        db_title: "📁 Fiziksel Veri Dosyası (Otomatik Kayıt)",
+        db_desc: "Verilerinizin kaybolmaması için bilgisayarınızda gerçek bir .json dosyasına otomatik kayıt. Tam Sürüm'de açıktır.",
+        btn_create_db: "🔒 Yeni Veri Dosyası Oluştur", btn_open_db: "🔒 Mevcut Dosyayı Aç",
+        biz_settings: "İşletme Bilgileri (Sayfada ve Alındı Fişinde Görünür)",
+        lbl_biz_name: "İşletme Adı", lbl_biz_phone: "İşletme Telefonu", lbl_biz_email: "İşletme E-postası",
+        lbl_biz_tax: "Vergi / Sicil No (isteğe bağlı)", lbl_biz_address: "Adres",
+        lbl_currency: "Para Birimi", btn_save_settings: "Ayarları Kaydet",
+        tpl_title: "Hızlı Sektör Şablonu Yükle", tpl_desc: "Test için tek tıkla örnek veri yükleyin.",
+        tpl_hotel: "🏨 Butik Otel", tpl_clinic: "🦷 Diş / Klinik", tpl_studio: "🎛️ Salon / Stüdyo",
+        backup_title: "Manuel Yedekleme & Dışa Aktarım", btn_export_json: "🔒 JSON Yedek İndir", btn_import_json: "🔒 JSON Yedek Yükle",
+        btn_export_csv: "🔒 Excel (CSV) İndir", btn_reset: "🗑️ Demo Verilerini Sıfırla",
+        rcp_sub: "Rezervasyon & Ödeme Fişi (DEMO)", rcp_paid: "ÖDEMESİ TAMAMLANDI", rcp_deposit: "KAPORA ALINDI", rcp_unpaid: "ÖDEME BEKLİYOR",
+        rcp_no: "Fiş No", rcp_date: "Kayıt Tarihi", rcp_tax: "Vergi No",
+        rcp_cust: "Müşteri / Hasta", rcp_contact: "Telefon / E-posta", rcp_unit: "Hizmet / Birim", rcp_slot: "Giriş–Çıkış & Saat",
+        rcp_note: "Not / İşlem", rcp_price: "Toplam Tutar", rcp_paid_amt: "Alınan / Kapora", rcp_balance: "Kalan Bakiye",
+        rcp_foot: "DeskBook DEMO sürümünde oluşturuldu. Sınırsız kayıt, dosya kaydı ve e-posta için Tam Sürümü satın alın.",
+        rcp_print: "PDF / Yazdır",
+        msg_time_err: "Çıkış tarihi/saati girişten sonra olmalıdır.", msg_conflict: "Çakışma tespit edildi:",
+        msg_confirm_del: "Bu kaydı silmek istediğinize emin misiniz?", msg_settings_saved: "Ayarlar kaydedildi."
+      }
+    };
+
+    const STORAGE_KEY = "deskbook_demo_v1";
+    const todayStr = new Date().toISOString().split("T")[0];
+    let state = loadState();
+    let currentView = "dashboard";
+
+    const t = k => (I18N[state.settings.lang || "en"] || I18N.en)[k] || I18N.en[k] || k;
+
+    function openUpgradeModal(reasonKey) {
+      document.getElementById("modalMsg").textContent = t(reasonKey || "pro_limit");
+      document.getElementById("upgradeModal").classList.add("open");
+    }
+    function closeUpgradeModal() {
+      document.getElementById("upgradeModal").classList.remove("open");
+    }
+
+    function nowStamp() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, "0");
+      return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`;
+    }
+
+    function defaultState() {
+      const plus2 = new Date(Date.now() + 2 * 86400000).toISOString().split("T")[0];
+      return {
+        settings: { bizName: "DeskBook DEMO", bizPhone: "", bizEmail: "", bizAddress: "", bizTax: "", currency: "$", lang: "en" },
+        resources: [
+          { id: "r1", type: "Room", name: "Room 101", cap: "2 Guests Sea View", price: 150 },
+          { id: "r2", type: "Person", name: "Dr. Sarah Miller", cap: "Dentist", price: 95 },
+          { id: "r3", type: "Studio", name: "Studio A", cap: "Soundproof", price: 70 }
+        ],
+        bookings: [
+          {
+            id: "b1", resourceId: "r1", customer: "Emma Wilson", phone: "+44 7700 900077", email: "emma@example.com",
+            date: todayStr, endDate: plus2, start: "14:00", end: "11:00", price: 300, paid: 150, status: "Confirmed", note: "2 nights",
+            createdAt: nowStamp()
+          },
+          {
+            id: "b2", resourceId: "r2", customer: "Alex Morgan", phone: "+1 555 234 5678", email: "alex@example.com",
+            date: todayStr, endDate: todayStr, start: "11:00", end: "12:00", price: 95, paid: 95, status: "Completed", note: "Routine check-up",
+            createdAt: nowStamp()
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : defaultState();
+        if (!parsed.settings) parsed.settings = {};
+        if (!parsed.settings.lang) parsed.settings.lang = "en";
+        return parsed;
+      } catch {
+        return defaultState();
+      }
+    }
+
+    function setLang(lang) {
+      state.settings.lang = lang;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyLang();
+    }
+
+    function applyLang() {
+      const lang = state.settings.lang || "en";
+      document.documentElement.lang = lang;
+      document.getElementById("buyTopBtn").href = BUY_URL;
+      document.getElementById("buyModalBtn").href = BUY_URL;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+      document.getElementById("fSearch").placeholder = t("ph_search");
+      updateHeaderTexts();
+      renderAll();
+    }
+
+    function updateHeaderTexts() {
+      const map = {
+        dashboard: ["nav_dashboard", "sub_dashboard"],
+        calendar: ["nav_calendar", "sub_calendar"],
+        bookings: ["nav_bookings", "sub_bookings"],
+        resources: ["nav_resources", "sub_resources"],
+        settings: ["nav_settings", "sub_settings"]
+      };
+      document.getElementById("pageTitle").textContent = t(map[currentView][0]);
+      document.getElementById("pageSub").textContent = t(map[currentView][1]);
+      document.getElementById("bookingFormTitle").textContent = document.getElementById("editId").value ? t("form_edit") : t("form_new");
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchView(btn.dataset.view));
+    });
+
+    function switchView(view) {
+      currentView = view;
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+      document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.id === "view-" + view));
+      updateHeaderTexts();
+      if (view === "calendar") renderCalendar();
+    }
+
+    function openBookingForm(resId, date) {
+      switchView("bookings");
+      if (resId) {
+        resetBookingForm();
+        document.getElementById("bResource").value = resId;
+        const r = state.resources.find(x => x.id === resId);
+        if (r) document.getElementById("bPrice").value = r.price || 0;
+      }
+      if (date) {
+        document.getElementById("bDate").value = date;
+        document.getElementById("bEndDate").value = date;
+      }
+      document.getElementById("bookingFormCard").scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("bCustomer").focus();
+    }
+
+    function shiftCal(days) {
+      const el = document.getElementById("calStart");
+      const d = new Date((el.value || todayStr) + "T12:00:00");
+      d.setDate(d.getDate() + days);
+      el.value = d.toISOString().split("T")[0];
+      renderCalendar();
+    }
+
+    function goCalToday() {
+      document.getElementById("calStart").value = todayStr;
+      renderCalendar();
+    }
+
+    document.getElementById("calStart").addEventListener("change", renderCalendar);
+
+    function renderCalendar() {
+      const startVal = document.getElementById("calStart").value || todayStr;
+      const daysCount = Number(document.getElementById("calDays").value || 14);
+      const startDate = new Date(startVal + "T12:00:00");
+      const lang = state.settings.lang || "en";
+
+      const days = [];
+      for (let i = 0; i < daysCount; i++) {
+        const d = new Date(startDate);
+        d.setDate(d.getDate() + i);
+        days.push({
+          iso: d.toISOString().split("T")[0],
+          short: d.toLocaleDateString(lang, { day: "2-digit", month: "short" }),
+          wd: d.toLocaleDateString(lang, { weekday: "short" })
+        });
+      }
+
+      const activeBookings = state.bookings.filter(b => b.status !== "Cancelled");
+      let html = `<table class="tape-table"><thead><tr><th class="tape-room">${t("th_unit")}</th>`;
+      days.forEach(d => { html += `<th class="${d.iso === todayStr ? "is-today" : ""}">${d.wd}<br>${d.short}</th>`; });
+      html += `</tr></thead><tbody>`;
+
+      state.resources.forEach(r => {
+        html += `<tr><td class="tape-room">${r.name}</td>`;
+        days.forEach(d => {
+          const hit = activeBookings.find(b => b.resourceId === r.id && b.date <= d.iso && (b.endDate || b.date) >= d.iso);
+          if (hit) {
+            const cls = hit.status === "Confirmed" ? "busy-ok" : hit.status === "Pending" ? "busy-warn" : "busy-done";
+            html += `<td class="tape-cell ${cls}" title="${hit.customer} (${fmtRange(hit)})" onclick="editBooking('${hit.id}')"><span class="tape-pill">${hit.customer}</span></td>`;
+          } else {
+            html += `<td class="tape-cell" title="${r.name} — ${d.iso}" onclick="openBookingForm('${r.id}','${d.iso}')"></td>`;
+          }
+        });
+        html += `</tr>`;
+      });
+
+      html += `</tbody></table>`;
+      document.getElementById("tapeChart").innerHTML = html;
+    }
+
+    document.querySelectorAll(".type-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const type = card.dataset.type;
+        document.querySelectorAll(".type-card").forEach(c => c.classList.toggle("active", c === card));
+        document.getElementById("rType").value = type;
+        document.getElementById("customTypeWrap").style.display = type === "Other" ? "block" : "none";
+      });
+    });
+
+    const cur = () => state.settings.currency || "$";
+    const fmt = n => `${Number(n || 0).toLocaleString()} ${cur()}`;
+    const resName = id => (state.resources.find(r => r.id === id) || { name: "-" }).name;
+    const statusLabel = s => t(s === "Confirmed" ? "st_confirmed" : s === "Pending" ? "st_pending" : s === "Completed" ? "st_completed" : "st_cancelled");
+    const statusClass = s => s === "Confirmed" ? "b-ok" : s === "Pending" ? "b-warn" : s === "Completed" ? "b-done" : "b-cancel";
+    const fmtRange = b => {
+      const ed = b.endDate || b.date;
+      return ed && ed !== b.date ? `${b.date} → ${ed}` : b.date;
+    };
+
+    document.getElementById("bDate").addEventListener("change", e => {
+      const endEl = document.getElementById("bEndDate");
+      if (!endEl.value || endEl.value < e.target.value) endEl.value = e.target.value;
+    });
+
+    document.getElementById("bResource").addEventListener("change", e => {
+      const r = state.resources.find(x => x.id === e.target.value);
+      if (r && !document.getElementById("editId").value) document.getElementById("bPrice").value = r.price || 0;
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const id = document.getElementById("editId").value;
+
+      if (!id && state.bookings.length >= DEMO_MAX_BOOKINGS) {
+        openUpgradeModal("pro_limit");
+        return;
+      }
+
+      const resourceId = document.getElementById("bResource").value;
+      const date = document.getElementById("bDate").value;
+      const endDate = document.getElementById("bEndDate").value || date;
+      const start = document.getElementById("bStart").value;
+      const end = document.getElementById("bEnd").value;
+      const status = document.getElementById("bStatus").value;
+      const alertEl = document.getElementById("conflictAlert");
+
+      const startDT = `${date}T${start}`;
+      const endDT = `${endDate}T${end}`;
+      if (endDT <= startDT) {
+        alertEl.style.display = "block";
+        alertEl.textContent = t("msg_time_err");
+        return;
+      }
+
+      const conflict = state.bookings.find(b => {
+        if (b.id === id || b.status === "Cancelled" || b.resourceId !== resourceId) return false;
+        return !(endDT <= `${b.date}T${b.start}` || startDT >= `${b.endDate || b.date}T${b.end}`);
+      });
+
+      if (conflict && status !== "Cancelled") {
+        alertEl.style.display = "block";
+        alertEl.textContent = `${t("msg_conflict")} ${resName(resourceId)} (${fmtRange(conflict)}, ${conflict.start}–${conflict.end}, ${conflict.customer})`;
+        return;
+      }
+      alertEl.style.display = "none";
+
+      const existing = id ? state.bookings.find(b => b.id === id) : null;
+      const record = {
+        id: id || "b_" + Date.now(),
+        createdAt: existing && existing.createdAt ? existing.createdAt : nowStamp(),
+        resourceId,
+        customer: document.getElementById("bCustomer").value.trim(),
+        phone: document.getElementById("bPhone").value.trim(),
+        email: document.getElementById("bEmail").value.trim(),
+        date, endDate, start, end,
+        price: Number(document.getElementById("bPrice").value || 0),
+        paid: Number(document.getElementById("bPaid").value || 0),
+        status,
+        note: document.getElementById("bNote").value.trim()
+      };
+
+      state.bookings = id ? state.bookings.map(b => b.id === id ? record : b) : [record, ...state.bookings];
+      resetBookingForm();
+      saveState();
+    });
+
+    function editBooking(id) {
+      const b = state.bookings.find(x => x.id === id);
+      if (!b) return;
+      switchView("bookings");
+      document.getElementById("editId").value = b.id;
+      document.getElementById("bookingFormTitle").textContent = `${t("form_edit")}: ${b.customer}`;
+      document.getElementById("bResource").value = b.resourceId;
+      document.getElementById("bCustomer").value = b.customer;
+      document.getElementById("bPhone").value = b.phone || "";
+      document.getElementById("bEmail").value = b.email || "";
+      document.getElementById("bDate").value = b.date;
+      document.getElementById("bEndDate").value = b.endDate || b.date;
+      document.getElementById("bStart").value = b.start;
+      document.getElementById("bEnd").value = b.end;
+      document.getElementById("bPrice").value = b.price;
+      document.getElementById("bPaid").value = b.paid;
+      document.getElementById("bStatus").value = b.status;
+      document.getElementById("bNote").value = b.note || "";
+      const card = document.getElementById("bookingFormCard");
+      card.classList.add("editing-highlight");
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("bPaid").focus();
+    }
+
+    function deleteBooking(id) {
+      if (!confirm(t("msg_confirm_del"))) return;
+      state.bookings = state.bookings.filter(b => b.id !== id);
+      saveState();
+    }
+
+    function printReceipt(id) {
+      const b = state.bookings.find(x => x.id === id);
+      if (!b) return;
+      const s = state.settings;
+      const biz = s.bizName || "DeskBook DEMO";
+      const total = Number(b.price || 0);
+      const paid = Number(b.paid || 0);
+      const balance = Math.max(0, total - paid);
+      const badgeText = total > 0 && paid >= total ? t("rcp_paid") : paid > 0 ? t("rcp_deposit") : t("rcp_unpaid");
+      const badgeBg = total > 0 && paid >= total ? "#16a34a" : paid > 0 ? "#d97706" : "#64748b";
+
+      const bizMeta = [
+        s.bizAddress,
+        [s.bizPhone, s.bizEmail].filter(Boolean).join(" • "),
+        s.bizTax ? `${t("rcp_tax")}: ${s.bizTax}` : ""
+      ].filter(Boolean).map(line => `<div style="font-size:12px; color:#555; margin-top:2px;">${line}</div>`).join("");
+
+      const w = window.open("", "_blank", "width=720,height=760");
+      w.document.write(`
+        <!DOCTYPE html><html lang="${s.lang || "en"}"><head><meta charset="UTF-8" />
+        <title>${t("rcp_sub")} - ${b.customer}</title>
+        <style>
+          body { font-family: Arial, sans-serif; color: #111; padding: 36px; max-width: 640px; margin: auto; }
+          .head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; border-bottom: 2px solid #111; padding-bottom: 14px; margin-bottom: 22px; }
+          h1 { margin: 0; font-size: 22px; }
+          .sub { font-size: 13px; color: #333; font-weight: 600; margin-top: 4px; }
+          .badge { background: ${badgeBg}; color: #fff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: bold; }
+          table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+          td { padding: 10px 6px; border-bottom: 1px solid #ddd; font-size: 14px; }
+          td.label { color: #555; width: 42%; }
+          .total { font-size: 16px; font-weight: bold; border-top: 2px solid #111; }
+          .foot { margin-top: 30px; font-size: 12px; color: #666; text-align: center; }
+          .actions { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+          .act-btn { padding: 10px 18px; font-size: 14px; border-radius: 7px; border: 1px solid #222; background: #111; color: #fff; cursor: pointer; text-decoration: none; }
+          .act-btn.buy { background: #4f46e5; border-color: #4f46e5; }
+          @media print { .no-print { display: none; } }
+        </style></head><body>
+          <div class="head">
+            <div><h1>${biz}</h1>${bizMeta}<div class="sub">${t("rcp_sub")}</div></div>
+            <div class="badge">${badgeText}</div>
+          </div>
+          <table>
+            <tr><td class="label">${t("rcp_no")}</td><td><strong>#${b.id.slice(-6).toUpperCase()}</strong></td></tr>
+            <tr><td class="label">${t("rcp_date")}</td><td>${b.createdAt || todayStr}</td></tr>
+            <tr><td class="label">${t("rcp_cust")}</td><td><strong>${b.customer}</strong></td></tr>
+            <tr><td class="label">${t("rcp_contact")}</td><td>${b.phone || "-"} ${b.email ? " / " + b.email : ""}</td></tr>
+            <tr><td class="label">${t("rcp_unit")}</td><td>${resName(b.resourceId)}</td></tr>
+            <tr><td class="label">${t("rcp_slot")}</td><td>${fmtRange(b)} — ${b.start} / ${b.end}</td></tr>
+            ${b.note ? `<tr><td class="label">${t("rcp_note")}</td><td>${b.note}</td></tr>` : ""}
+            <tr><td class="label">${t("rcp_price")}</td><td>${fmt(total)}</td></tr>
+            <tr><td class="label">${t("rcp_paid_amt")}</td><td><strong>${fmt(paid)}</strong></td></tr>
+            <tr class="total"><td class="label" style="color:#111;">${t("rcp_balance")}</td><td>${fmt(balance)}</td></tr>
+          </table>
+          <div class="foot">${t("rcp_foot")}</div>
+          <div class="actions no-print">
+            <button class="act-btn" onclick="window.print()">🖨️ ${t("rcp_print")}</button>
+            <a class="act-btn buy" href="${BUY_URL}" target="_blank" rel="noopener">🔒 ${t("demo_buy_btn")}</a>
+          </div>
+        </body></html>
+      `);
+      w.document.close();
+    }
+
+    function resetBookingForm() {
+      document.getElementById("bookingForm").reset();
+      document.getElementById("editId").value = "";
+      document.getElementById("bDate").value = todayStr;
+      document.getElementById("bEndDate").value = todayStr;
+      document.getElementById("bStart").value = "14:00";
+      document.getElementById("bEnd").value = "11:00";
+      document.getElementById("bookingFormTitle").textContent = t("form_new");
+      document.getElementById("bookingFormCard").classList.remove("editing-highlight");
+      document.getElementById("conflictAlert").style.display = "none";
+    }
+
+    document.getElementById("resourceForm").addEventListener("submit", e => {
+      e.preventDefault();
+      let type = document.getElementById("rType").value;
+      if (type === "Other") type = document.getElementById("rCustomType").value.trim() || "Custom";
+      state.resources.push({
+        id: "r_" + Date.now(), type,
+        name: document.getElementById("rName").value.trim(),
+        cap: document.getElementById("rCap").value.trim(),
+        price: Number(document.getElementById("rPrice").value || 0)
+      });
+      document.getElementById("rName").value = "";
+      document.getElementById("rCap").value = "";
+      document.getElementById("rPrice").value = "0";
+      document.getElementById("rCustomType").value = "";
+      saveState();
+    });
+
+    function deleteResource(id) {
+      if (!confirm(t("msg_confirm_del"))) return;
+      state.resources = state.resources.filter(r => r.id !== id);
+      saveState();
+    }
+
+    ["fSearch", "fResource", "fStatus"].forEach(id => {
+      document.getElementById(id).addEventListener("input", renderBookings);
+    });
+
+    function saveSettings() {
+      state.settings.bizName = document.getElementById("sBizName").value.trim() || "DeskBook DEMO";
+      state.settings.bizPhone = document.getElementById("sBizPhone").value.trim();
+      state.settings.bizEmail = document.getElementById("sBizEmail").value.trim();
+      state.settings.bizTax = document.getElementById("sBizTax").value.trim();
+      state.settings.bizAddress = document.getElementById("sBizAddress").value.trim();
+      state.settings.currency = document.getElementById("sCurrency").value;
+      saveState();
+      alert(t("msg_settings_saved"));
+    }
+
+    function loadTemplate(type) {
+      if (type === "hotel") {
+        state.settings.bizName = "Marina Boutique Hotel (DEMO)";
+        state.resources = [
+          { id: "h1", type: "Room", name: "Room 101", cap: "2 Guests Balcony", price: 180 },
+          { id: "h2", type: "Room", name: "Room 102", cap: "3 Guests Family", price: 240 },
+          { id: "h3", type: "Room", name: "Bungalow A", cap: "4 Guests Garden", price: 320 }
+        ];
+        const nextDay = new Date(Date.now() + 2 * 86400000).toISOString().split("T")[0];
+        state.bookings = [
+          { id: "hb1", createdAt: nowStamp(), resourceId: "h1", customer: "Emma Wilson", phone: "+44 7700 900077", email: "emma@example.com", date: todayStr, endDate: nextDay, start: "14:00", end: "11:00", price: 360, paid: 100, status: "Confirmed", note: "2 nights stay" }
+        ];
+      } else if (type === "clinic") {
+        state.settings.bizName = "Smile Dental Clinic (DEMO)";
+        state.resources = [
+          { id: "c1", type: "Person", name: "Dr. Sarah Miller", cap: "Implantology", price: 120 },
+          { id: "c2", type: "Person", name: "Dr. Lucas Brown", cap: "Orthodontics", price: 95 }
+        ];
+        state.bookings = [
+          { id: "cb1", createdAt: nowStamp(), resourceId: "c1", customer: "Alex Morgan", phone: "+1 555 234 5678", email: "alex@example.com", date: todayStr, endDate: todayStr, start: "10:00", end: "10:45", price: 120, paid: 120, status: "Completed", note: "Implant check" }
+        ];
+      } else {
+        state.settings.bizName = "Nova Studio (DEMO)";
+        state.resources = [
+          { id: "s1", type: "Studio", name: "Studio A", cap: "Soundproof", price: 80 },
+          { id: "s2", type: "Slot", name: "Evening Session (19:00)", cap: "1 hour slot", price: 60 }
+        ];
+        state.bookings = [
+          { id: "sb1", createdAt: nowStamp(), resourceId: "s1", customer: "Daniel Lee", phone: "+1 555 987 6543", email: "dan@example.com", date: todayStr, endDate: todayStr, start: "15:00", end: "17:00", price: 160, paid: 50, status: "Pending", note: "Podcast recording" }
+        ];
+      }
+      saveState();
+      switchView("calendar");
+    }
+
+    function clearAllData() {
+      if (!confirm(t("msg_confirm_del"))) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      applyLang();
+    }
+
+    function renderAll() {
+      const s = state.settings;
+      const bizName = s.bizName || "DeskBook DEMO";
+      document.getElementById("bizLabel").textContent = bizName;
+      document.getElementById("brandLetter").textContent = bizName.trim().charAt(0).toUpperCase() || "D";
+      document.getElementById("bizSubLabel").textContent = s.bizPhone || s.bizEmail || "Offline Booking";
+
+      document.getElementById("sBizName").value = s.bizName || "";
+      document.getElementById("sBizPhone").value = s.bizPhone || "";
+      document.getElementById("sBizEmail").value = s.bizEmail || "";
+      document.getElementById("sBizTax").value = s.bizTax || "";
+      document.getElementById("sBizAddress").value = s.bizAddress || "";
+      document.getElementById("sCurrency").value = s.currency || "$";
+
+      const bSel = document.getElementById("bResource");
+      const fSel = document.getElementById("fResource");
+      const prevF = fSel.value;
+      bSel.innerHTML = state.resources.map(r => `<option value="${r.id}">${r.type} — ${r.name}</option>`).join("");
+      fSel.innerHTML = `<option value="">${t("opt_all_units")}</option>` + state.resources.map(r => `<option value="${r.id}">${r.name}</option>`).join("");
+      fSel.value = prevF;
+
+      const active = state.bookings.filter(b => b.status !== "Cancelled");
+      const rev = active.reduce((sum, b) => sum + Number(b.price || 0), 0);
+      const paid = active.reduce((sum, b) => sum + Number(b.paid || 0), 0);
+
+      document.getElementById("statToday").textContent = active.filter(b => b.date <= todayStr && (b.endDate || b.date) >= todayStr).length;
+      document.getElementById("statResources").textContent = state.resources.length;
+      document.getElementById("statRevenue").textContent = fmt(rev);
+      document.getElementById("statBalance").textContent = fmt(Math.max(0, rev - paid));
+
+      const upcoming = [...state.bookings].filter(b => (b.endDate || b.date) >= todayStr && b.status !== "Cancelled")
+        .sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start)).slice(0, 10);
+
+      document.getElementById("todayTable").innerHTML = upcoming.length
+        ? upcoming.map(b => `
+          <tr>
+            <td>${fmtRange(b)}</td><td>${b.start}–${b.end}</td><td>${resName(b.resourceId)}</td>
+            <td>${b.customer}</td><td>${fmt(b.price)}</td>
+            <td><span class="badge ${statusClass(b.status)}">${statusLabel(b.status)}</span></td>
+          </tr>`).join("")
+        : `<tr><td colspan="6" style="color:var(--muted);">${t("no_upcoming")}</td></tr>`;
+
+      document.getElementById("resourcesTable").innerHTML = state.resources.map(r => `
+        <tr>
+          <td>${r.type}</td><td><strong>${r.name}</strong></td><td>${r.cap || "-"}</td><td>${fmt(r.price)}</td>
+          <td class="no-print"><button class="btn btn-danger btn-sm" onclick="deleteResource('${r.id}')">${t("btn_delete")}</button></td>
+        </tr>`).join("");
+
+      renderBookings();
+      if (currentView === "calendar") renderCalendar();
+    }
+
+    function renderBookings() {
+      const q = document.getElementById("fSearch").value.toLowerCase();
+      const fr = document.getElementById("fResource").value;
+      const fs = document.getElementById("fStatus").value;
+      const list = state.bookings.filter(b =>
+        (!fr || b.resourceId === fr) && (!fs || b.status === fs) &&
+        (!q || (b.customer + " " + (b.phone || "") + " " + (b.email || "") + " " + (b.note || "")).toLowerCase().includes(q))
+      );
+
+      document.getElementById("bookingsTable").innerHTML = list.length
+        ? list.map(b => `
+            <tr>
+              <td style="color:var(--muted); font-size:12px;">${b.createdAt || "-"}</td>
+              <td>${fmtRange(b)}</td><td>${b.start}–${b.end}</td><td>${resName(b.resourceId)}</td>
+              <td><strong>${b.customer}</strong></td>
+              <td><div>${b.phone || "-"}</div><div style="color:var(--muted); font-size:11px;">${b.email || ""}</div></td>
+              <td>${fmt(b.price)} <span style="color:var(--muted); font-size:11px;">(${t("rem_lbl")}: ${fmt(Math.max(0, b.price - b.paid))})</span></td>
+              <td><span class="badge ${statusClass(b.status)}">${statusLabel(b.status)}</span></td>
+              <td class="no-print">
+                ${b.status !== "Cancelled" ? `<button class="btn btn-ok btn-sm" onclick="printReceipt('${b.id}')">${t("btn_receipt")}</button>` : ""}
+                ${b.status !== "Cancelled" ? `<button class="btn btn-pro btn-sm" onclick="openUpgradeModal('pro_email')">${t("btn_email")}</button>` : ""}
+                <button class="btn btn-ghost btn-sm" onclick="editBooking('${b.id}')">${t("btn_edit")}</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteBooking('${b.id}')">${t("btn_delete")}</button>
+              </td>
+            </tr>`).join("")
+        : `<tr><td colspan="9" style="color:var(--muted);">${t("no_records")}</td></tr>`;
+    }
+
+    document.getElementById("bDate").value = todayStr;
+    document.getElementById("bEndDate").value = todayStr;
+    document.getElementById("calStart").value = todayStr;
+    applyLang();
+  </script>
+</body>
+</html>
