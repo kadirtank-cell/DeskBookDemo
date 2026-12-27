@@ -1,0 +1,392 @@
+
+
+
+
+Kadir Tank
+Plus
+
+
+KILAVUZ
+
+Dışa aktar
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DeskBook — Kullanım Kılavuzu / User Manual</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --panel: #171a23;
+      --panel-2: #1e2230;
+      --border: #2a2f42;
+      --text: #eef1f7;
+      --muted: #98a2b8;
+      --accent: #7c5cff;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 28px 18px 60px;
+    }
+    .wrap {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    header {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge-logo {
+      width: 42px; height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), #ff7a45);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 20px;
+      flex-shrink: 0;
+    }
+    header h1 { font-size: 20px; }
+    header p { color: var(--muted); font-size: 13px; margin-top: 2px; }
+    .lang-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-btn:hover { color: var(--text); border-color: var(--accent); }
+    .lang-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 17px;
+      margin-bottom: 10px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 {
+      font-size: 14px;
+      margin: 14px 0 6px;
+      color: #d7dbe6;
+    }
+    .card p { font-size: 14px; color: #cbd2e1; margin-bottom: 8px; }
+    ul, ol { padding-left: 20px; font-size: 14px; color: #cbd2e1; }
+    li { margin-bottom: 6px; }
+    .status-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .st-box {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .p-ok { background: rgba(34,197,94,0.18); color: #6ee79a; }
+    .p-warn { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .p-done { background: rgba(124,92,255,0.22); color: #c4b5fd; }
+    .p-cancel { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .tip {
+      background: rgba(124,92,255,0.12);
+      border: 1px solid rgba(124,92,255,0.35);
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #e4e0ff;
+      margin-top: 10px;
+    }
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    .print-btn {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    @media print {
+      body { background: #fff; color: #111; padding: 12px; }
+      header, .card, .st-box { background: #fff; border-color: #ccc; color: #111; }
+      .card p, ul, ol, header p { color: #333; }
+      .lang-tabs, .print-btn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="badge-logo">D</div>
+        <div>
+          <h1>DeskBook — Kullanım Kılavuzu / User Manual</h1>
+          <p>%100 Çevrimdışı (Offline) Rezervasyon & Randevu Yönetim Sistemi</p>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <div class="lang-tabs">
+          <button class="lang-btn active" onclick="showLang('tr', this)">TR</button>
+          <button class="lang-btn" onclick="showLang('en', this)">EN</button>
+          <button class="lang-btn" onclick="showLang('fr', this)">FR</button>
+          <button class="lang-btn" onclick="showLang('es', this)">ES</button>
+          <button class="lang-btn" onclick="showLang('ru', this)">RU</button>
+        </div>
+        <button class="print-btn" onclick="window.print()">🖨️</button>
+      </div>
+    </header>
+
+    <!-- TÜRKÇE -->
+    <section id="lang-tr" class="lang-section active">
+      <div class="card">
+        <h2>1. DeskBook Nedir?</h2>
+        <p><strong>DeskBook</strong>, internet bağlantısı veya sunucu kurulumu gerektirmeden doğrudan bilgisayarınızda çalışan <strong>tek dosyalık çevrimdışı (offline) rezervasyon ve randevu takip sistemidir</strong>. Butik oteller, pansiyonlar, bungalovlar, diş/sağlık klinikleri, stüdyolar ve seans bazlı çalışan tüm işletmeler için uygundur.</p>
+      </div>
+      <div class="card">
+        <h2>2. Nasıl Başlatılır?</h2>
+        <ol>
+          <li><code>index.html</code> dosyasına çift tıklayarak Google Chrome veya Microsoft Edge tarayıcısında açın.</li>
+          <li>Sol üstteki <strong>EN | FR | ES | RU | TR</strong> butonlarından kullanmak istediğiniz dili seçin.</li>
+          <li><strong>Ayarlar & Yedek</strong> menüsünden işletme adı, telefon, e-posta, adres ve vergi numaranızı <strong>bir kez</strong> girip kaydedin. Bu bilgiler sol menüde ve tüm alındı fişlerinde otomatik görünür.</li>
+          <li>Verilerin tarayıcı geçmişi silinse bile kaybolmaması için sol alttaki <strong>💾 Dosyaya Bağlan</strong> butonuna tıklayıp bilgisayarınızda bir <code>.json</code> dosyası oluşturun. Tüm değişiklikler bu dosyaya otomatik kaydedilir.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>3. Menüler ve Kullanım</h2>
+        <ul>
+          <li><strong>Genel Durum (Dashboard):</strong> Bugünkü kayıtları, aktif birim sayısını, beklenen geliri, kalan tahsilatı ve yaklaşan rezervasyonları özetler.</li>
+          <li><strong>Doluluk Takvimi (Availability):</strong> Tüm oda ve birimlerin gün bazlı doluluk şerididir. Boş bir hücreye tıklayıp hızlıca yeni kayıt açabilir, renkli bir bloğa tıklayıp mevcut kaydı düzenleyebilirsiniz.</li>
+          <li><strong>Rezervasyonlar (Bookings):</strong> Yeni kayıt oluşturma, düzenleme, silme ve arama/filtreleme ekranıdır. Sistem, aynı birim için tarih/saat <strong>çakışmalarını otomatik engeller</strong> ve <strong>Kayıt Zamanı</strong> bilgisini otomatik işler.</li>
+          <li><strong>Tanımlamalar (Definitions):</strong> İşletmenize göre Oda/Bungalov, Kişi/Doktor/Uzman, Salon/Stüdyo, Masa/Koltuk, Seans/Zaman Slotu veya özel türler ekleyip varsayılan ücretlerini belirleyebilirsiniz.</li>
+          <li><strong>Ayarlar & Yedek:</strong> İşletme bilgileri, fiziksel <code>.json</code> veri dosyası bağlantısı, hızlı demo şablonları, JSON yedek alma/geri yükleme ve Excel (CSV) dışa aktarım araçları buradadır.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>4. Rezervasyon Durumları</h2>
+        <div class="status-grid">
+          <div class="st-box"><span class="pill p-ok">Rezerve Edildi</span><br>Kayıt kesinleşti; birim/oda seçili tarihlerde müşteriye ayrıldı.</div>
+          <div class="st-box"><span class="pill p-warn">Giriş Yaptı</span><br>Müşteri/misafir işletmeye giriş (check-in) yaptı.</div>
+          <div class="st-box"><span class="pill p-done">Çıkış Yaptı</span><br>Konaklama veya hizmet tamamlandı, çıkış (check-out) yapıldı.</div>
+          <div class="st-box"><span class="pill p-cancel">İptal</span><br>Kayıt iptal edildi. Çakışma kontrolüne ve doluluk takvimine girmez.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>5. Alındı Fişi (PDF / Yazdır & E-posta)</h2>
+        <p>Rezervasyonlar tablosunda her aktif kaydın yanında:</p>
+        <ul>
+          <li><strong>🧾 Fiş:</strong> İşletme bilgilerinizin antet olarak yer aldığı ödeme fişini açar. Pencere içinden <strong>PDF Olarak Kaydet / Yazdır</strong> veya <strong>Müşteriye Mail Gönder</strong> seçeneğini kullanabilirsiniz.</li>
+          <li><strong>✉️ Mail:</strong> Müşterinin e-posta adresi kayıtlıysa bilgisayarınızdaki varsayılan e-posta uygulamasını alıcı, konu ve tüm fiş özeti dolu halde açar.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>6. Yedekleme ve Veri Güvenliği</h2>
+        <p>Tüm veriler yalnızca kendi bilgisayarınızda saklanır, internete gönderilmez. Düzenli olarak <strong>Ayarlar & Yedek → JSON Yedek İndir</strong> ile yedek almanız veya <code>.json</code> dosyasına bağlanarak çalışmanız önerilir.</p>
+      </div>
+    </section>
+
+    <!-- ENGLISH -->
+    <section id="lang-en" class="lang-section">
+      <div class="card">
+        <h2>1. What is DeskBook?</h2>
+        <p><strong>DeskBook</strong> is a <strong>single-file offline booking and appointment system</strong> that runs directly in your browser without internet or server setup. Ideal for boutique hotels, bungalows, clinics, studios, and session-based businesses.</p>
+      </div>
+      <div class="card">
+        <h2>2. Getting Started</h2>
+        <ol>
+          <li>Double-click <code>index.html</code> to open it in Google Chrome or Microsoft Edge.</li>
+          <li>Select your preferred language (<strong>EN | FR | ES | RU | TR</strong>) from the sidebar.</li>
+          <li>Open <strong>Settings & Backup</strong> and enter your business name, phone, email, address, and tax ID once. These appear in the app and on every receipt.</li>
+          <li>Click <strong>💾 Link Data File</strong> in the bottom-left to create a real <code>.json</code> file on your computer so changes save automatically.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>3. Screens & Features</h2>
+        <ul>
+          <li><strong>Dashboard:</strong> Today's bookings, active units, expected revenue, remaining balance, and upcoming list.</li>
+          <li><strong>Availability (Tape Chart):</strong> Visual matrix of all units by day. Click an empty cell to book, or click a colored block to edit.</li>
+          <li><strong>Bookings:</strong> Create, edit, delete, search, and filter records. Automatic <strong>conflict detection</strong> prevents double-booking, and <strong>Created</strong> timestamp is logged automatically.</li>
+          <li><strong>Definitions:</strong> Add Rooms, Doctors/Specialists, Studios, Tables, Time Slots, or custom types with default prices.</li>
+          <li><strong>Settings & Backup:</strong> Business info, local <code>.json</code> auto-save file, demo templates, JSON backup/restore, and CSV (Excel) export.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>4. Booking Statuses</h2>
+        <div class="status-grid">
+          <div class="st-box"><span class="pill p-ok">Reserved</span><br>Confirmed booking; unit is held for the selected dates.</div>
+          <div class="st-box"><span class="pill p-warn">Checked In</span><br>Guest or customer has arrived.</div>
+          <div class="st-box"><span class="pill p-done">Checked Out</span><br>Stay or appointment is completed.</div>
+          <div class="st-box"><span class="pill p-cancel">Cancelled</span><br>Excluded from conflict checks and availability chart.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>5. Receipts (Print / PDF & Email)</h2>
+        <ul>
+          <li><strong>🧾 Receipt:</strong> Opens a formatted receipt with your business header. Print/Save as PDF or click <strong>Send to Customer Email</strong>.</li>
+          <li><strong>✉️ Email:</strong> Opens your default mail app pre-filled with the customer's address, subject, and full receipt summary.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FRANÇAIS -->
+    <section id="lang-fr" class="lang-section">
+      <div class="card">
+        <h2>1. Qu'est-ce que DeskBook ?</h2>
+        <p><strong>DeskBook</strong> est un <strong>système de réservation et de rendez-vous hors ligne en un seul fichier</strong>, sans installation ni serveur. Parfait pour hôtels boutique, cliniques, studios et activités par créneaux.</p>
+      </div>
+      <div class="card">
+        <h2>2. Démarrage rapide</h2>
+        <ol>
+          <li>Ouvrez <code>index.html</code> dans Google Chrome ou Microsoft Edge.</li>
+          <li>Choisissez votre langue (<strong>EN | FR | ES | RU | TR</strong>).</li>
+          <li>Dans <strong>Paramètres</strong>, renseignez une fois les infos de votre entreprise (nom, téléphone, e-mail, adresse, TVA).</li>
+          <li>Cliquez sur <strong>💾 Lier un fichier</strong> pour créer un fichier <code>.json</code> local en sauvegarde automatique.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>3. Statuts de réservation</h2>
+        <div class="status-grid">
+          <div class="st-box"><span class="pill p-ok">Réservé</span><br>Réservation confirmée pour les dates choisies.</div>
+          <div class="st-box"><span class="pill p-warn">Arrivé (Check-in)</span><br>Le client est présent.</div>
+          <div class="st-box"><span class="pill p-done">Parti (Check-out)</span><br>Séjour ou séance terminé.</div>
+          <div class="st-box"><span class="pill p-cancel">Annulé</span><br>Libère la disponibilité et n'entre pas dans les conflits.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>4. Reçus & E-mail</h2>
+        <p>Cliquez sur <strong>🧾 Reçu</strong> pour imprimer/enregistrer en PDF avec l'en-tête de votre entreprise, ou sur <strong>✉️ E-mail</strong> pour ouvrir votre messagerie préremplie avec le reçu.</p>
+      </div>
+    </section>
+
+    <!-- ESPAÑOL -->
+    <section id="lang-es" class="lang-section">
+      <div class="card">
+        <h2>1. ¿Qué es DeskBook?</h2>
+        <p><strong>DeskBook</strong> es un <strong>sistema de reservas y citas sin conexión en un solo archivo</strong>, sin servidor ni instalación. Ideal para hoteles boutique, clínicas, estudios y negocios por turnos.</p>
+      </div>
+      <div class="card">
+        <h2>2. Inicio rápido</h2>
+        <ol>
+          <li>Abre <code>index.html</code> en Google Chrome o Microsoft Edge.</li>
+          <li>Elige tu idioma (<strong>EN | FR | ES | RU | TR</strong>).</li>
+          <li>En <strong>Ajustes y Copia</strong>, introduce una vez los datos de tu negocio (nombre, teléfono, correo, dirección, NIF/RFC).</li>
+          <li>Haz clic en <strong>💾 Vincular archivo</strong> para guardar automáticamente en un archivo <code>.json</code> local.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>3. Estados de reserva</h2>
+        <div class="status-grid">
+          <div class="st-box"><span class="pill p-ok">Reservado</span><br>Reserva confirmada para las fechas elegidas.</div>
+          <div class="st-box"><span class="pill p-warn">Registrado (Check-in)</span><br>El cliente ha llegado.</div>
+          <div class="st-box"><span class="pill p-done">Salida (Check-out)</span><br>Estancia o servicio finalizado.</div>
+          <div class="st-box"><span class="pill p-cancel">Cancelado</span><br>Libera la fecha y no genera conflictos.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>4. Recibos y Correo</h2>
+        <p>Usa <strong>🧾 Recibo</strong> para imprimir o guardar en PDF con los datos de tu negocio, o <strong>✉️ Correo</strong> para abrir tu cliente de correo con el recibo listo para enviar.</p>
+      </div>
+    </section>
+
+    <!-- РУССКИЙ -->
+    <section id="lang-ru" class="lang-section">
+      <div class="card">
+        <h2>1. Что такое DeskBook?</h2>
+        <p><strong>DeskBook</strong> — это <strong>автономная система бронирования и записи в одном файле</strong>, работающая в браузере без интернета и сервера. Подходит для бутик-отелей, клиник, студий и бизнеса с сеансами.</p>
+      </div>
+      <div class="card">
+        <h2>2. Быстрый старт</h2>
+        <ol>
+          <li>Откройте <code>index.html</code> в Google Chrome или Microsoft Edge.</li>
+          <li>Выберите язык (<strong>EN | FR | ES | RU | TR</strong>).</li>
+          <li>В разделе <strong>Настройки</strong> один раз введите данные бизнеса (название, телефон, email, адрес, ИНН).</li>
+          <li>Нажмите <strong>💾 Привязать файл</strong>, чтобы создать локальный файл <code>.json</code> с автосохранением.</li>
+        </ol>
+      </div>
+      <div class="card">
+        <h2>3. Статусы бронирования</h2>
+        <div class="status-grid">
+          <div class="st-box"><span class="pill p-ok">Забронировано</span><br>Бронь подтверждена на выбранные даты.</div>
+          <div class="st-box"><span class="pill p-warn">Заселился</span><br>Гость/клиент прибыл.</div>
+          <div class="st-box"><span class="pill p-done">Выселился</span><br>Проживание или услуга завершены.</div>
+          <div class="st-box"><span class="pill p-cancel">Отменено</span><br>Освобождает слот и не участвует в проверке пересечений.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>4. Квитанции и Email</h2>
+        <p>Нажмите <strong>🧾 Чек</strong> для печати/PDF с реквизитами вашей компании или <strong>✉️ Email</strong> для отправки готовой квитанции через вашу почтовую программу.</p>
+      </div>
+    </section>
+
+    <footer>DeskBook — %100 Local & Offline Booking System</footer>
+  </div>
+
+  <script>
+    function showLang(lang, btn) {
+      document.querySelectorAll('.lang-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('lang-' + lang).classList.add('active');
+      btn.classList.add('active');
+      document.documentElement.lang = lang;
+    }
+  </script>
+</body>
+</html>
